@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha's English Class: KET Test 3 Listening</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for sleek futuristic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Orbitron for Sci-Fi vibe, Inter for highly legible reading text -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+        }
+        .cyber-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Custom Glowing Cyber Borders */
+        .cyber-border {
+            border: 2px solid #06b6d4;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+        .cyber-border-focus:focus-within {
+            border-color: #3b82f6;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.7);
+        }
+        .cyber-glow-blue {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
+        }
+        .cyber-glow-green {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+        }
+        .cyber-glow-red {
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #06b6d4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+        /* Option selection highlighting */
+        .selected-option {
+            background: rgba(6, 182, 212, 0.2) !important;
+            border-color: #06b6d4 !important;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.5) !important;
+        }
+        .correct-answer {
+            background: rgba(16, 185, 129, 0.15) !important;
+            border-color: #10b981 !important;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5) !important;
+        }
+        .incorrect-answer {
+            background: rgba(239, 68, 68, 0.15) !important;
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5) !important;
+        }
+    </style>
+    <!-- Early Script definitions to prevent ReferenceErrors on fast element events -->
+    <script>
+        // Custom Fallback Handler for missing images (must be in head to avoid early render race conditions)
+        function handleImageFallback(img, labelText) {
+            img.onerror = null; // Prevent looping
+            const container = img.parentNode;
+            container.innerHTML = `
+                <div class="flex flex-col items-center justify-center p-8 bg-slate-900 border border-dashed border-cyan-500/30 rounded-xl min-h-[180px] text-center w-full h-56 md:h-72">
+                    <div class="text-3xl text-cyan-400/50 mb-2"><i class="fa-solid fa-cubes"></i></div>
+                    <p class="text-xs text-cyan-400 font-mono tracking-wider uppercase">${labelText}</p>
+                    <p class="text-[10px] text-slate-500 mt-1 font-sans">Using mock hologram simulation. Real image loaded locally from active folder.</p>
+                </div>
+            `;
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden relative">
+
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#082f49_1px,transparent_1px),linear-gradient(to_bottom,#082f49_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none opacity-40"></div>
+
+    <!-- MAIN HEADER -->
+    <header class="border-b border-cyan-500/30 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold cyber-font text-xl shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                    R
+                </div>
+                <div>
+                    <h1 class="cyber-font text-lg md:text-xl font-bold tracking-wider text-cyan-400">
+                        Mr. Rocha’s English Class
+                    </h1>
+                    <p class="text-xs text-slate-400 tracking-widest uppercase">KET Test 3 Listening Module</p>
+                </div>
+            </div>
+            <!-- Progress Tracker -->
+            <div id="progressContainer" class="hidden flex items-center gap-2">
+                <span class="text-xs text-cyan-400 cyber-font">PROGRESS</span>
+                <div class="w-32 md:w-48 bg-slate-800 rounded-full h-2.5 overflow-hidden border border-cyan-500/20">
+                    <div id="progressBar" class="bg-gradient-to-r from-cyan-400 to-blue-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="progressText" class="text-xs text-slate-300 font-mono">0%</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE CONTAINER -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-grow flex flex-col justify-center">
+
+        <!-- PROFILE SCREEN (Section 0) -->
+        <div id="section0" class="section-card bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-6 md:p-10 cyber-glow-blue transition-all duration-500">
+            <!-- Banner Grid -->
+            <div class="relative rounded-xl overflow-hidden mb-8 border border-cyan-500/30 group">
+                <!-- Check if image1 loads properly. If not, fallback beautifully -->
+                <img src="./image1.png" alt="Classroom Banner" id="img1" onerror="handleImageFallback(this, 'Classroom Virtual Grid')" class="w-full h-56 md:h-72 object-cover filter brightness-75 hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col justify-end p-6">
+                    <span class="bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs px-3 py-1 rounded-full uppercase tracking-widest w-max mb-2">Welcome</span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-white cyber-font tracking-wide">Cambridge KET Listening Practice</h2>
+                </div>
+            </div>
+
+            <!-- Profile Fields -->
+            <div class="max-w-2xl mx-auto space-y-6">
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed text-center">
+                    Welcome cadet! Prepare to run through the official KET Listening test interface. Please enter your student details below to synchronize your learning dashboard and unlock the interface.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Student Name Input -->
+                    <div class="flex flex-col gap-2">
+                        <label for="studentName" class="text-cyan-400 text-xs uppercase tracking-widest font-semibold cyber-font">Student Full Name</label>
+                        <div class="relative flex items-center cyber-border rounded-xl bg-slate-950 p-1 transition-all duration-300 hover:border-blue-400">
+                            <i class="fa-solid fa-user text-cyan-500 absolute left-4"></i>
+                            <input type="text" id="studentName" placeholder="Enter your full name..." class="w-full bg-transparent border-0 text-white placeholder-slate-500 text-sm py-2 pl-10 pr-4 focus:outline-none font-medium">
+                        </div>
+                    </div>
+                    <!-- Calendar Date Input -->
+                    <div class="flex flex-col gap-2">
+                        <label for="sessionDate" class="text-cyan-400 text-xs uppercase tracking-widest font-semibold cyber-font">Training Session Date</label>
+                        <div class="relative flex items-center cyber-border rounded-xl bg-slate-950 p-1 transition-all duration-300 hover:border-blue-400">
+                            <i class="fa-solid fa-calendar-alt text-cyan-500 absolute left-4"></i>
+                            <input type="date" id="sessionDate" class="w-full bg-transparent border-0 text-white text-sm py-2 pl-10 pr-4 focus:outline-none font-medium scheme-dark cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 text-center">
+                    <button onclick="startTraining()" class="cyber-font px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black rounded-xl hover:shadow-[0_0_25px_rgba(6,182,212,0.8)] tracking-wider hover:scale-105 transition-all duration-300 uppercase">
+                        Initialize Terminal <i class="fa-solid fa-right-to-bracket ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 1: Listening Part 1 (Section 1) -->
+        <div id="section1" class="hidden section-card bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-6 md:p-8 cyber-glow-blue transition-all duration-500">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-cyan-500/30 pb-4 mb-6 gap-2">
+                <div>
+                    <span class="text-cyan-500 uppercase tracking-widest text-xs font-semibold cyber-font">01 / ACTIVITY ONE</span>
+                    <h2 class="text-xl md:text-2xl font-bold cyber-font text-white">Listening Part 1</h2>
+                </div>
+                <div class="bg-cyan-950/50 border border-cyan-500/40 text-cyan-300 text-xs px-3 py-1.5 rounded-lg font-mono">
+                    Task: Select Correct Picture
+                </div>
+            </div>
+
+            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                <i class="fa-solid fa-circle-info text-cyan-400 mr-2"></i>For each question, choose the correct picture. Click or tap directly on the images to lock in your answer.
+            </p>
+
+            <!-- CUSTOM AUDIO PLAYER -->
+            <div class="mb-8 p-4 bg-slate-950/80 border border-cyan-500/20 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="p-3 bg-cyan-950 rounded-lg text-cyan-400 border border-cyan-500/30">
+                        <i class="fa-solid fa-volume-high text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs text-slate-400 uppercase tracking-widest font-semibold cyber-font">Soundtrack Module</h4>
+                        <p class="text-sm font-medium text-white">audio1.mp3 (Part 1 Audio Track)</p>
+                    </div>
+                </div>
+                <!-- Native fallback customized audio layout -->
+                <audio controls src="./audio1.mp3" class="w-full md:w-96 rounded-lg outline-none bg-cyan-950 text-cyan-400"></audio>
+            </div>
+
+            <!-- QUESTIONS WRAPPER -->
+            <div class="space-y-12">
+                <!-- Question 1 -->
+                <div class="bg-slate-950/50 p-4 md:p-6 rounded-xl border border-cyan-500/10">
+                    <h3 class="text-base md:text-lg font-bold text-white mb-4 cyber-font flex items-center gap-2">
+                        <span class="text-cyan-400">1.</span> Which book does David want to buy?
+                    </h3>
+                    <div class="mb-4 flex justify-center w-full">
+                        <img src="./image2.png" alt="Question 1 Options" onerror="handleImageFallback(this, 'Image 2 - Book options')" class="w-full h-56 md:h-72 object-contain">
+                    </div>
+                    <!-- Big interactive layout buttons -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="selectPart1Answer(1, 'A')" id="q1-A" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            A
+                        </button>
+                        <button onclick="selectPart1Answer(1, 'B')" id="q1-B" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            B
+                        </button>
+                        <button onclick="selectPart1Answer(1, 'C')" id="q1-C" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            C
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-slate-950/50 p-4 md:p-6 rounded-xl border border-cyan-500/10">
+                    <h3 class="text-base md:text-lg font-bold text-white mb-4 cyber-font flex items-center gap-2">
+                        <span class="text-cyan-400">2.</span> What size sweater does the girl want?
+                    </h3>
+                    <div class="mb-4 flex justify-center w-full">
+                        <img src="./image3.png" alt="Question 2 Options" onerror="handleImageFallback(this, 'Image 3 - Sport Options')" class="w-full h-56 md:h-72 object-contain">
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="selectPart1Answer(2, 'A')" id="q2-A" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            A
+                        </button>
+                        <button onclick="selectPart1Answer(2, 'B')" id="q2-B" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            B
+                        </button>
+                        <button onclick="selectPart1Answer(2, 'C')" id="q2-C" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            C
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-slate-950/50 p-4 md:p-6 rounded-xl border border-cyan-500/10">
+                    <h3 class="text-base md:text-lg font-bold text-white mb-4 cyber-font flex items-center gap-2">
+                        <span class="text-cyan-400">3.</span> What’s Robert doing now?
+                    </h3>
+                    <div class="mb-4 flex justify-center w-full">
+                        <img src="./image4.png" alt="Question 3 Options" onerror="handleImageFallback(this, 'Image 4 - Book Options')" class="w-full h-56 md:h-72 object-contain">
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="selectPart1Answer(3, 'A')" id="q3-A" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            A
+                        </button>
+                        <button onclick="selectPart1Answer(3, 'B')" id="q3-B" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            B
+                        </button>
+                        <button onclick="selectPart1Answer(3, 'C')" id="q3-C" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            C
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="bg-slate-950/50 p-4 md:p-6 rounded-xl border border-cyan-500/10">
+                    <h3 class="text-base md:text-lg font-bold text-white mb-4 cyber-font flex items-center gap-2">
+                        <span class="text-cyan-400">4.</span> How much will the man’s mineral water cost?
+                    </h3>
+                    <div class="mb-4 flex justify-center w-full">
+                        <img src="./image5.png" alt="Question 4 Options" onerror="handleImageFallback(this, 'Image 5 - Book Options')" class="w-full h-auto object-contain">
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="selectPart1Answer(4, 'A')" id="q4-A" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            A
+                        </button>
+                        <button onclick="selectPart1Answer(4, 'B')" id="q4-B" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            B
+                        </button>
+                        <button onclick="selectPart1Answer(4, 'C')" id="q4-C" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            C
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="bg-slate-950/50 p-4 md:p-6 rounded-xl border border-cyan-500/10">
+                    <h3 class="text-base md:text-lg font-bold text-white mb-4 cyber-font flex items-center gap-2">
+                        <span class="text-cyan-400">5.</span> Where’s the magazine now?
+                    </h3>
+                    <div class="mb-4 flex justify-center w-full">
+                        <img src="./image6.png" alt="Question 5 Options" onerror="handleImageFallback(this, 'Image 6 - Book Options')" class="w-full h-auto object-contain">
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="selectPart1Answer(5, 'C')" id="q5-C" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            C
+                        </button>
+                        <button onclick="selectPart1Answer(5, 'A')" id="q5-A" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            A
+                        </button>
+                        <button onclick="selectPart1Answer(5, 'B')" id="q5-B" class="part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300">
+                            B
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUTTON PANEL -->
+            <div class="mt-12 flex justify-between items-center border-t border-cyan-500/30 pt-6">
+                <button onclick="prevSection()" class="cyber-font px-5 py-3 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-all duration-200">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Profile Setup
+                </button>
+                <button onclick="nextSection()" class="cyber-font px-6 py-3 bg-cyan-500 text-slate-950 font-bold rounded-lg hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all duration-200">
+                    Activity 2 <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 2: Listening Part 2 (Section 2) -->
+        <div id="section2" class="hidden section-card bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-6 md:p-8 cyber-glow-blue transition-all duration-500">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-cyan-500/30 pb-4 mb-6 gap-2">
+                <div>
+                    <span class="text-cyan-500 uppercase tracking-widest text-xs font-semibold cyber-font">02 / ACTIVITY TWO</span>
+                    <h2 class="text-xl md:text-2xl font-bold cyber-font text-white">Listening Part 2</h2>
+                </div>
+                <div class="bg-cyan-950/50 border border-cyan-500/40 text-cyan-300 text-xs px-3 py-1.5 rounded-lg font-mono">
+                    Task: Gap Fill (Words & Numbers)
+                </div>
+            </div>
+
+            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                <i class="fa-solid fa-circle-info text-cyan-400 mr-2"></i>For each question, write the correct answer in the gap. Write <strong>one word, a number, a date, or a time</strong>. Double-check your spelling!
+            </p>
+
+            <!-- CUSTOM AUDIO PLAYER -->
+            <div class="mb-8 p-4 bg-slate-950/80 border border-cyan-500/20 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="p-3 bg-cyan-950 rounded-lg text-cyan-400 border border-cyan-500/30">
+                        <i class="fa-solid fa-volume-high text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs text-slate-400 uppercase tracking-widest font-semibold cyber-font">Soundtrack Module</h4>
+                        <p class="text-sm font-medium text-white">audio2.mp3 (Science Museum Tour)</p>
+                    </div>
+                </div>
+                <audio controls src="./audio2.mp3" class="w-full md:w-96 rounded-lg outline-none bg-cyan-950 text-cyan-400"></audio>
+            </div>
+
+            <!-- SCENARIO CARD -->
+            <div class="bg-slate-950 border-2 border-dashed border-cyan-500/30 rounded-2xl p-6 md:p-8 max-w-2xl mx-auto shadow-inner relative">
+                <div class="absolute -top-3 left-6 bg-cyan-500 text-slate-950 text-xs px-3 py-0.5 rounded uppercase tracking-wider font-extrabold cyber-font">
+                    Museum Guide Notepad
+                </div>
+
+                <h3 class="text-xl font-bold text-center text-cyan-400 mb-6 cyber-font border-b border-cyan-500/20 pb-2">
+                    Science Museum
+                </h3>
+
+                <div class="space-y-6 text-sm md:text-base text-slate-200">
+                    <!-- Q6 -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 p-2 rounded-lg hover:bg-slate-900/40">
+                        <span class="font-medium text-slate-300">New exhibition is about:</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-cyan-500 font-mono">(6)</span>
+                            <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1 max-w-xs border-cyan-400">
+                                <input type="text" id="q6" class="bg-transparent border-0 text-white placeholder-cyan-800 focus:outline-none w-44 font-mono text-sm uppercase text-center" placeholder="EXHIBITION TITLE">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 p-2 rounded-lg hover:bg-slate-900/40">
+                        <span class="font-medium text-slate-300">It includes:</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-cyan-500 font-mono">(7)</span>
+                            <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1 max-w-xs border-cyan-400">
+                                <input type="text" id="q7" class="bg-transparent border-0 text-white placeholder-cyan-800 focus:outline-none w-44 font-mono text-sm uppercase text-center" placeholder="INTERESTING...">
+                            </div>
+                            <span class="text-slate-300">and photos.</span>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 p-2 rounded-lg hover:bg-slate-900/40">
+                        <span class="font-medium text-slate-300">Food available on:</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-300">the</span>
+                            <span class="text-xs text-cyan-500 font-mono">(8)</span>
+                            <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1 max-w-xs border-cyan-400">
+                                <input type="text" id="q8" class="bg-transparent border-0 text-white placeholder-cyan-800 focus:outline-none w-32 font-mono text-sm uppercase text-center" placeholder="WHICH FLOOR">
+                            </div>
+                            <span class="text-slate-300">floor</span>
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="border-t border-cyan-500/10 pt-4 flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 p-2 rounded-lg hover:bg-slate-900/40">
+                        <span class="font-bold text-cyan-300 uppercase tracking-wider text-xs cyber-font">Student science quiz</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-300">Groups of:</span>
+                            <span class="text-xs text-cyan-500 font-mono">(9)</span>
+                            <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1 max-w-xs border-cyan-400">
+                                <input type="text" id="q9" class="bg-transparent border-0 text-white placeholder-cyan-800 focus:outline-none w-32 font-mono text-sm uppercase text-center" placeholder="NUMBER">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 p-2 rounded-lg hover:bg-slate-900/40">
+                        <span class="font-medium text-slate-300">Date of Quiz:</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-300">30th</span>
+                            <span class="text-xs text-cyan-500 font-mono">(10)</span>
+                            <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1 max-w-xs border-cyan-400">
+                                <input type="text" id="q10" class="bg-transparent border-0 text-white placeholder-cyan-800 focus:outline-none w-44 font-mono text-sm uppercase text-center" placeholder="MONTH">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUTTON PANEL -->
+            <div class="mt-12 flex justify-between items-center border-t border-cyan-500/30 pt-6">
+                <button onclick="prevSection()" class="cyber-font px-5 py-3 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-all duration-200">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Activity 1
+                </button>
+                <button onclick="nextSection()" class="cyber-font px-6 py-3 bg-cyan-500 text-slate-950 font-bold rounded-lg hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all duration-200">
+                    Activity 3 <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 3: Listening Part 3 (Section 3) -->
+        <div id="section3" class="hidden section-card bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-6 md:p-8 cyber-glow-blue transition-all duration-500">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-cyan-500/30 pb-4 mb-6 gap-2">
+                <div>
+                    <span class="text-cyan-500 uppercase tracking-widest text-xs font-semibold cyber-font">03 / ACTIVITY THREE</span>
+                    <h2 class="text-xl md:text-2xl font-bold cyber-font text-white">Listening Part 3</h2>
+                </div>
+                <div class="bg-cyan-950/50 border border-cyan-500/40 text-cyan-300 text-xs px-3 py-1.5 rounded-lg font-mono">
+                    Task: Multiple Choice Quiz
+                </div>
+            </div>
+
+            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                <i class="fa-solid fa-circle-info text-cyan-400 mr-2"></i>For each question, choose the correct answer. You will hear Paul talking to his friend, Anna, about a school trip.
+            </p>
+
+            <!-- CUSTOM AUDIO PLAYER -->
+            <div class="mb-8 p-4 bg-slate-950/80 border border-cyan-500/20 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="p-3 bg-cyan-950 rounded-lg text-cyan-400 border border-cyan-500/30">
+                        <i class="fa-solid fa-volume-high text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs text-slate-400 uppercase tracking-widest font-semibold cyber-font">Soundtrack Module</h4>
+                        <p class="text-sm font-medium text-white">audio3.mp3 (School Trip Conversation)</p>
+                    </div>
+                </div>
+                <audio controls src="./audio3.mp3" class="w-full md:w-96 rounded-lg outline-none bg-cyan-950 text-cyan-400"></audio>
+            </div>
+
+            <!-- QUESTIONS -->
+            <div class="space-y-8">
+                <!-- Question 11 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex gap-2">
+                        <span class="text-cyan-400">11.</span> The group of students are going to visit
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(11, 'A')" id="q11-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> a newspaper office.
+                        </button>
+                        <button onclick="selectOption(11, 'B')" id="q11-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> the city hospital.
+                        </button>
+                        <button onclick="selectOption(11, 'C')" id="q11-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> a sports stadium.
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex gap-2">
+                        <span class="text-cyan-400">12.</span> How does Anna feel about going on the underground?
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(12, 'A')" id="q12-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> She prefers travelling by bus because it's cheaper.
+                        </button>
+                        <button onclick="selectOption(12, 'B')" id="q12-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> She doesn't like it because you can't see the city.
+                        </button>
+                        <button onclick="selectOption(12, 'C')" id="q12-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> She doesn't like it because it takes too long.
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex gap-2">
+                        <span class="text-cyan-400">13.</span> The students must meet at school at
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(13, 'A')" id="q13-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> 8.10 a.m.
+                        </button>
+                        <button onclick="selectOption(13, 'B')" id="q13-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> 8.20 a.m.
+                        </button>
+                        <button onclick="selectOption(13, 'C')" id="q13-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> 8.30 a.m.
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex gap-2">
+                        <span class="text-cyan-400">14.</span> The students need to take
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(14, 'A')" id="q14-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> their raincoats.
+                        </button>
+                        <button onclick="selectOption(14, 'B')" id="q14-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> their project books.
+                        </button>
+                        <button onclick="selectOption(14, 'C')" id="q14-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> their mobile phones.
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex gap-2">
+                        <span class="text-cyan-400">15.</span> The total price for the trip is
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(15, 'A')" id="q15-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> £5.75 each.
+                        </button>
+                        <button onclick="selectOption(15, 'B')" id="q15-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> £8.25 each.
+                        </button>
+                        <button onclick="selectOption(15, 'C')" id="q15-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> £9.25 each.
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUTTON PANEL -->
+            <div class="mt-12 flex justify-between items-center border-t border-cyan-500/30 pt-6">
+                <button onclick="prevSection()" class="cyber-font px-5 py-3 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-all duration-200">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Activity 2
+                </button>
+                <button onclick="nextSection()" class="cyber-font px-6 py-3 bg-cyan-500 text-slate-950 font-bold rounded-lg hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all duration-200">
+                    Activity 4 <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 4: Listening Part 4 (Section 4) -->
+        <div id="section4" class="hidden section-card bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-6 md:p-8 cyber-glow-blue transition-all duration-500">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-cyan-500/30 pb-4 mb-6 gap-2">
+                <div>
+                    <span class="text-cyan-500 uppercase tracking-widest text-xs font-semibold cyber-font">04 / ACTIVITY FOUR</span>
+                    <h2 class="text-xl md:text-2xl font-bold cyber-font text-white">Listening Part 4</h2>
+                </div>
+                <div class="bg-cyan-950/50 border border-cyan-500/40 text-cyan-300 text-xs px-3 py-1.5 rounded-lg font-mono">
+                    Task: Situational Understanding
+                </div>
+            </div>
+
+            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                <i class="fa-solid fa-circle-info text-cyan-400 mr-2"></i>For each question, choose the correct answer. You will hear multiple short dialogues covering different situations.
+            </p>
+
+            <!-- CUSTOM AUDIO PLAYER -->
+            <div class="mb-8 p-4 bg-slate-950/80 border border-cyan-500/20 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="p-3 bg-cyan-950 rounded-lg text-cyan-400 border border-cyan-500/30">
+                        <i class="fa-solid fa-volume-high text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs text-slate-400 uppercase tracking-widest font-semibold cyber-font">Soundtrack Module</h4>
+                        <p class="text-sm font-medium text-white">audio4.mp3 (Short Dialogue Collection)</p>
+                    </div>
+                </div>
+                <audio controls src="./audio4.mp3" class="w-full md:w-96 rounded-lg outline-none bg-cyan-950 text-cyan-400"></audio>
+            </div>
+
+            <!-- QUESTIONS -->
+            <div class="space-y-8">
+                <!-- Question 16 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex flex-col gap-1">
+                        <span class="text-cyan-400 text-xs uppercase font-mono tracking-widest">Question 16</span>
+                        <span class="text-base">16. You will hear a boy, Andy, talking to his mother. What's the matter with Andy?</span>
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(16, 'A')" id="q16-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> He's forgotten to do his homework.
+                        </button>
+                        <button onclick="selectOption(16, 'B')" id="q16-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> He was late for his doctor's appointment.
+                        </button>
+                        <button onclick="selectOption(16, 'C')" id="q16-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> He hasn't been able to eat anything.
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex flex-col gap-1">
+                        <span class="text-cyan-400 text-xs uppercase font-mono tracking-widest">Question 17</span>
+                        <span class="text-base">17. You will hear a girl talking to her father. What's the problem?</span>
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(17, 'A')" id="q17-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> She can't find her schoolwork.
+                        </button>
+                        <button onclick="selectOption(17, 'B')" id="q17-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> The dog has eaten her English homework.
+                        </button>
+                        <button onclick="selectOption(17, 'C')" id="q17-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> She hasn't done her homework for today's lessons.
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex flex-col gap-1">
+                        <span class="text-cyan-400 text-xs uppercase font-mono tracking-widest">Question 18</span>
+                        <span class="text-base">18. You will hear a woman telling passengers in an airport about their flight. How can they find out when it will leave?</span>
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(18, 'A')" id="q18-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> They can ask the staff at the check-in desks.
+                        </button>
+                        <button onclick="selectOption(18, 'B')" id="q18-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> They can look at the message boards.
+                        </button>
+                        <button onclick="selectOption(18, 'C')" id="q18-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> They can go to the gate in the airport.
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex flex-col gap-1">
+                        <span class="text-cyan-400 text-xs uppercase font-mono tracking-widest">Question 19</span>
+                        <span class="text-base">19. You will hear a woman talking to her son. What does he think about what she's bought?</span>
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(19, 'A')" id="q19-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> He's excited to have it because it's new.
+                        </button>
+                        <button onclick="selectOption(19, 'B')" id="q19-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> He thinks it will help him study.
+                        </button>
+                        <button onclick="selectOption(19, 'C')" id="q19-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> He wants to see it working.
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="p-4 md:p-6 rounded-xl border border-cyan-500/10 bg-slate-950/40">
+                    <h3 class="font-bold text-white mb-4 cyber-font flex flex-col gap-1">
+                        <span class="text-cyan-400 text-xs uppercase font-mono tracking-widest">Question 20</span>
+                        <span class="text-base">20. Why did Antonio fail his driving test?</span>
+                    </h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <button onclick="selectOption(20, 'A')" id="q20-A" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">A.</span> He hit an animal that was on the road.
+                        </button>
+                        <button onclick="selectOption(20, 'B')" id="q20-B" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">B.</span> He drove through traffic lights when they said stop.
+                        </button>
+                        <button onclick="selectOption(20, 'C')" id="q20-C" class="option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200">
+                            <span class="font-black text-cyan-400 mr-2">C.</span> He went the wrong way down a one-way street.
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUTTON PANEL -->
+            <div class="mt-12 flex justify-between items-center border-t border-cyan-500/30 pt-6">
+                <button onclick="prevSection()" class="cyber-font px-5 py-3 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white transition-all duration-200">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Activity 3
+                </button>
+                <button onclick="nextSection()" class="cyber-font px-6 py-3 bg-cyan-500 text-slate-950 font-bold rounded-lg hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all duration-200">
+                    Activity 5 <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 5: Listening Part 5 (Section 5) -->
+        <div id="section5" class="hidden section-card bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-6 md:p-8 cyber-glow-blue transition-all duration-500">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-cyan-500/30 pb-4 mb-6 gap-2">
+                <div>
+                    <span class="text-cyan-500 uppercase tracking-widest text-xs font-semibold cyber-font">05 / ACTIVITY FIVE</span>
+                    <h2 class="text-xl md:text-2xl font-bold cyber-font text-white">Listening Part 5</h2>
+                </div>
+                <div class="bg-cyan-950/50 border border-cyan-500/40 text-cyan-300 text-xs px-3 py-1.5 rounded-lg font-mono">
+                    Task: Cyber Matching Grid
+                </div>
+            </div>
+
+            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                <i class="fa-solid fa-circle-info text-cyan-400 mr-2"></i>For each question, choose the correct answer. You will hear Peter talking to his teenage daughter about what he needs to do next week. What must he do on each day?
+            </p>
+
+            <!-- CUSTOM AUDIO PLAYER -->
+            <div class="mb-8 p-4 bg-slate-950/80 border border-cyan-500/20 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <div class="p-3 bg-cyan-950 rounded-lg text-cyan-400 border border-cyan-500/30">
+                        <i class="fa-solid fa-volume-high text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs text-slate-400 uppercase tracking-widest font-semibold cyber-font">Soundtrack Module</h4>
+                        <p class="text-sm font-medium text-white">audio5.mp3 (Peter's Schedule Dialogue)</p>
+                    </div>
+                </div>
+                <audio controls src="./audio5.mp3" class="w-full md:w-96 rounded-lg outline-none bg-cyan-950 text-cyan-400"></audio>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <!-- Days List -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h3 class="text-sm font-bold tracking-wider text-cyan-400 uppercase cyber-font mb-2">Schedule Log</h3>
+                    
+                    <!-- Mon (21) -->
+                    <div class="flex items-center justify-between p-4 bg-slate-950/60 border border-cyan-500/20 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center rounded-lg text-cyan-400 font-bold font-mono">21</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm md:text-base">Monday</h4>
+                                <span class="text-xs text-slate-500">Scheduled task</span>
+                            </div>
+                        </div>
+                        <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1.5 w-48 border-cyan-400">
+                            <select id="q21" class="bg-transparent border-0 text-white focus:outline-none w-full text-xs font-semibold cursor-pointer py-1">
+                                <option value="" class="bg-slate-900 text-slate-400">-- Choose Task --</option>
+                                <option value="A" class="bg-slate-900 text-white">A. visit dentist</option>
+                                <option value="B" class="bg-slate-900 text-white">B. collect flight tickets</option>
+                                <option value="C" class="bg-slate-900 text-white">C. repair bike</option>
+                                <option value="D" class="bg-slate-900 text-white">D. get theatre tickets</option>
+                                <option value="E" class="bg-slate-900 text-white">E. play hockey</option>
+                                <option value="F" class="bg-slate-900 text-white">F. phone friend</option>
+                                <option value="G" class="bg-slate-900 text-white">G. do food shopping</option>
+                                <option value="H" class="bg-slate-900 text-white">H. buy desk</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tue (22) -->
+                    <div class="flex items-center justify-between p-4 bg-slate-950/60 border border-cyan-500/20 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center rounded-lg text-cyan-400 font-bold font-mono">22</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm md:text-base">Tuesday</h4>
+                                <span class="text-xs text-slate-500">Scheduled task</span>
+                            </div>
+                        </div>
+                        <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1.5 w-48 border-cyan-400">
+                            <select id="q22" class="bg-transparent border-0 text-white focus:outline-none w-full text-xs font-semibold cursor-pointer py-1">
+                                <option value="" class="bg-slate-900 text-slate-400">-- Choose Task --</option>
+                                <option value="A" class="bg-slate-900 text-white">A. visit dentist</option>
+                                <option value="B" class="bg-slate-900 text-white">B. collect flight tickets</option>
+                                <option value="C" class="bg-slate-900 text-white">C. repair bike</option>
+                                <option value="D" class="bg-slate-900 text-white">D. get theatre tickets</option>
+                                <option value="E" class="bg-slate-900 text-white">E. play hockey</option>
+                                <option value="F" class="bg-slate-900 text-white">F. phone friend</option>
+                                <option value="G" class="bg-slate-900 text-white">G. do food shopping</option>
+                                <option value="H" class="bg-slate-900 text-white">H. buy desk</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Wed (23) -->
+                    <div class="flex items-center justify-between p-4 bg-slate-950/60 border border-cyan-500/20 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center rounded-lg text-cyan-400 font-bold font-mono">23</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm md:text-base">Wednesday</h4>
+                                <span class="text-xs text-slate-500">Scheduled task</span>
+                            </div>
+                        </div>
+                        <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1.5 w-48 border-cyan-400">
+                            <select id="q23" class="bg-transparent border-0 text-white focus:outline-none w-full text-xs font-semibold cursor-pointer py-1">
+                                <option value="" class="bg-slate-900 text-slate-400">-- Choose Task --</option>
+                                <option value="A" class="bg-slate-900 text-white">A. visit dentist</option>
+                                <option value="B" class="bg-slate-900 text-white">B. collect flight tickets</option>
+                                <option value="C" class="bg-slate-900 text-white">C. repair bike</option>
+                                <option value="D" class="bg-slate-900 text-white">D. get theatre tickets</option>
+                                <option value="E" class="bg-slate-900 text-white">E. play hockey</option>
+                                <option value="F" class="bg-slate-900 text-white">F. phone friend</option>
+                                <option value="G" class="bg-slate-900 text-white">G. do food shopping</option>
+                                <option value="H" class="bg-slate-900 text-white">H. buy desk</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Fri (24) -->
+                    <div class="flex items-center justify-between p-4 bg-slate-950/60 border border-cyan-500/20 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center rounded-lg text-cyan-400 font-bold font-mono">24</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm md:text-base">Friday</h4>
+                                <span class="text-xs text-slate-500">Scheduled task</span>
+                            </div>
+                        </div>
+                        <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1.5 w-48 border-cyan-400">
+                            <select id="q24" class="bg-transparent border-0 text-white focus:outline-none w-full text-xs font-semibold cursor-pointer py-1">
+                                <option value="" class="bg-slate-900 text-slate-400">-- Choose Task --</option>
+                                <option value="A" class="bg-slate-900 text-white">A. visit dentist</option>
+                                <option value="B" class="bg-slate-900 text-white">B. collect flight tickets</option>
+                                <option value="C" class="bg-slate-900 text-white">C. repair bike</option>
+                                <option value="D" class="bg-slate-900 text-white">D. get theatre tickets</option>
+                                <option value="E" class="bg-slate-900 text-white">E. play hockey</option>
+                                <option value="F" class="bg-slate-900 text-white">F. phone friend</option>
+                                <option value="G" class="bg-slate-900 text-white">G. do food shopping</option>
+                                <option value="H" class="bg-slate-900 text-white">H. buy desk</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sun (25) -->
+                    <div class="flex items-center justify-between p-4 bg-slate-950/60 border border-cyan-500/20 rounded-xl">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-10 bg-cyan-950/50 border border-cyan-500/30 flex items-center justify-center rounded-lg text-cyan-400 font-bold font-mono">25</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm md:text-base">Sunday</h4>
+                                <span class="text-xs text-slate-500">Scheduled task</span>
+                            </div>
+                        </div>
+                        <div class="cyber-border rounded-lg bg-slate-950 px-2 py-1.5 w-48 border-cyan-400">
+                            <select id="q25" class="bg-transparent border-0 text-white focus:outline-none w-full text-xs font-semibold cursor-pointer py-1">
+                                <option value="" class="bg-slate-900 text-slate-400">-- Choose Task --</option>
+                                <option value="A" class="bg-slate-900 text-white">A. visit dentist</option>
+                                <option value="B" class="bg-slate-900 text-white">B. collect flight tickets</option>
+                                <option value="C" class="bg-slate-900 text-white">C. repair bike</option>
+                                <option value="D" class="bg-slate-900 text-white">D. get theatre tickets</option>
+                                <option value="E" class="bg-slate-900 text-white">E. play hockey</option>
+                                <option value="F" class="bg-slate-900 text-white">F. phone friend</option>
+                                <option value="G" class="bg-slate-900 text-white">G. do food shopping</option>
+                                <option value="H" class="bg-slate-900 text-white">H. buy desk</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference Index Options Menu -->
+                <div class="lg:col-span-2">
+                    <div class="bg-slate-950/80 border border-cyan-500/30 rounded-xl p-5 sticky top-24">
+                        <h3 class="text-xs font-bold tracking-widest text-cyan-400 uppercase cyber-font mb-4 pb-2 border-b border-cyan-500/20 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check"></i> Available Tasks
+                        </h3>
+                        <ul class="space-y-2.5 text-xs md:text-sm text-slate-300">
+                            <li class="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded border border-cyan-500/10"><strong class="text-cyan-400 font-mono">A.</strong> visit dentist</li>
+                            <li class="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded border border-cyan-500/10"><strong class="text-cyan-400 font-mono">B.</strong> collect flight tickets</li>
+                            <li class="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded border border-cyan-500/10"><strong class="text-cyan-400 font-mono">C.</strong> repair bike</li>
+                            <li class="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded border border-cyan-500/10"><strong class="text-cyan-400 font-mono">D.</strong> get theatre tickets</li>
+                            <li class="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded border border-cyan-500/10"><strong class="text-cyan-400 font-mono">E.</strong> play hockey</li>
+                            <li class="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded border border-cyan-500/10"><strong class="text-cyan-400 font-mono">F.</strong> phone friend</li>
+                            <li class="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded border border-cyan-500/10"><strong class="text-cyan-400 font-mono">G.</strong> do food shopping</li>
+                            <li class="flex items-center gap-2 bg-slate-900/50 px-3 py-2 rounded border border-cyan-500/10"><strong class="text-cyan-400 font-mono">H.</strong> buy desk</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUTTON PANEL & SUBMIT -->
+            <div class="mt-12 flex flex-col sm:flex-row justify-between items-center border-t border-cyan-500/30 pt-6 gap-4">
+                <button onclick="prevSection()" class="cyber-font px-5 py-3 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white w-full sm:w-auto transition-all duration-200">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Activity 4
+                </button>
+                <button onclick="submitTest()" class="cyber-font px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black rounded-lg hover:shadow-[0_0_25px_rgba(16,185,129,0.8)] tracking-wider hover:scale-105 transition-all w-full sm:w-auto duration-200">
+                    Submit Terminal Evaluation <i class="fa-solid fa-circle-check ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN (Section 6) -->
+        <div id="section6" class="hidden section-card bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-6 md:p-8 cyber-glow-blue transition-all duration-500">
+            <div class="text-center mb-10 border-b border-cyan-500/20 pb-6">
+                <div class="inline-flex h-14 w-14 rounded-full bg-cyan-950 border border-cyan-400 flex items-center justify-center text-cyan-400 text-2xl mb-4 cyber-glow-blue">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h2 class="text-3xl font-extrabold cyber-font text-white mb-2 tracking-wider">Evaluation Protocol Complete</h2>
+                <p class="text-xs text-cyan-400 tracking-widest uppercase">Student Profile: <span id="resName" class="text-white font-mono"></span> | Date: <span id="resDate" class="text-white font-mono"></span></p>
+            </div>
+
+            <!-- Dashboard Analytics Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-10">
+                <!-- Circular/Percentage Indicator (Col 4) -->
+                <div class="md:col-span-4 bg-slate-950 border border-cyan-500/20 rounded-2xl p-6 flex flex-col items-center justify-center relative">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 cyber-font">Overall Quotient</h4>
+                    <!-- Custom Vector Circle Gauge -->
+                    <div class="relative w-36 h-36 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="72" cy="72" r="60" class="stroke-slate-800" stroke-width="12" fill="transparent"/>
+                            <circle id="gaugeCircle" cx="72" cy="72" r="60" class="stroke-cyan-500 transition-all duration-1000 ease-out" stroke-width="12" stroke-dasharray="376.99" stroke-dashoffset="376.99" stroke-linecap="round" fill="transparent"/>
+                        </svg>
+                        <div class="absolute flex flex-col items-center justify-center">
+                            <span id="scoreText" class="text-3xl font-black cyber-font text-white">0%</span>
+                            <span id="fractionScore" class="text-xs text-cyan-400 font-mono mt-1">0/25 PTS</span>
+                        </div>
+                    </div>
+                    <div id="gradeBadge" class="mt-4 px-4 py-1.5 rounded-full text-xs font-bold cyber-font tracking-wider">
+                        EVALUATING...
+                    </div>
+                </div>
+
+                <!-- Custom Colorful Graph Dashboard (Col 8) -->
+                <div class="md:col-span-8 bg-slate-950 border border-cyan-500/20 rounded-2xl p-6">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 cyber-font">Activity Score Breakdowns</h4>
+                    
+                    <div class="space-y-4">
+                        <!-- Act 1 Bar -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium">Activity 1: Listening Part 1</span>
+                                <span id="act1Score" class="text-cyan-400 font-mono font-bold">0 / 5</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden border border-cyan-500/10">
+                                <div id="act1Bar" class="bg-gradient-to-r from-cyan-500 to-blue-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Act 2 Bar -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium">Activity 2: Listening Part 2</span>
+                                <span id="act2Score" class="text-yellow-400 font-mono font-bold">0 / 5</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden border border-cyan-500/10">
+                                <div id="act2Bar" class="bg-gradient-to-r from-yellow-500 to-orange-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Act 3 Bar -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium">Activity 3: Listening Part 3</span>
+                                <span id="act3Score" class="text-pink-400 font-mono font-bold">0 / 5</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden border-cyan-500/10">
+                                <div id="act3Bar" class="bg-gradient-to-r from-pink-500 to-rose-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Act 4 Bar -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium">Activity 4: Listening Part 4</span>
+                                <span id="act4Score" class="text-purple-400 font-mono font-bold">0 / 5</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden border-cyan-500/10">
+                                <div id="act4Bar" class="bg-gradient-to-r from-purple-500 to-indigo-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Act 5 Bar -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-300 font-medium">Activity 5: Listening Part 5</span>
+                                <span id="act5Score" class="text-emerald-400 font-mono font-bold">0 / 5</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden border-cyan-500/10">
+                                <div id="act5Bar" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Feedback Prompt -->
+            <div class="mb-10 p-5 bg-cyan-950/20 border border-cyan-500/30 rounded-xl">
+                <h3 class="font-bold text-cyan-400 cyber-font mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-terminal"></i> Terminal Diagnostic Output
+                </h3>
+                <p id="instructorFeedback" class="text-slate-200 text-sm md:text-base leading-relaxed">
+                    Calculating feedback protocols...
+                </p>
+            </div>
+
+            <!-- 8 Recommendations Block -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold cyber-font text-white mb-6 border-b border-cyan-500/20 pb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-cyan-400"></i> Cybernetic Learning Path: 8 Specific Recommendations
+                </h3>
+                <div id="recommendationsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Dynamic Recommendation Cards will go here -->
+                </div>
+            </div>
+
+            <!-- CHECK ACTIVITIES AND RESET ACTIONS -->
+            <div class="border-t border-cyan-500/30 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <button onclick="enterReviewMode()" class="cyber-font px-6 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black rounded-lg hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] w-full sm:w-auto transition-all duration-200 uppercase">
+                    <i class="fa-solid fa-eye mr-2"></i> Review Performance & Answers
+                </button>
+                <button onclick="resetTraining()" class="cyber-font px-5 py-3 border border-red-500/30 text-red-400 rounded-lg hover:bg-red-950/20 w-full sm:w-auto transition-all duration-200">
+                    <i class="fa-solid fa-rotate-left mr-2"></i> Reset Evaluation
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- CUSTOM NOTIFICATION POPUP (REPLACES BROWSER ALERT) -->
+    <div id="customAlert" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-slate-900 border-2 border-cyan-500 rounded-2xl max-w-sm w-full p-6 text-center cyber-glow-blue">
+            <div class="text-cyan-400 text-4xl mb-3">
+                <i id="alertIcon" class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h4 id="alertTitle" class="text-lg font-bold text-white cyber-font mb-2">Attention Required</h4>
+            <p id="alertMsg" class="text-sm text-slate-300 mb-6">Error processing command.</p>
+            <button onclick="closeAlert()" class="cyber-font px-6 py-2.5 bg-cyan-500 text-slate-950 font-bold rounded-lg hover:bg-cyan-400 transition-all">
+                Acknowledge
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-cyan-500/20 py-4 bg-slate-950/50 mt-12 text-center text-xs text-slate-500">
+        <p>&copy; 2026 Rocha English Academy. Cambridge KET Assessment Tool. Powered by CyberEngine UI.</p>
+    </footer>
+
+    <script>
+        // Core State Controller
+        const state = {
+            currentSection: 0,
+            reviewMode: false,
+            studentName: '',
+            sessionDate: '',
+            answers: {
+                // Activity 1
+                q1: null, q2: null, q3: null, q4: null, q5: null,
+                // Activity 2
+                q6: '', q7: '', q8: '', q9: '', q10: '',
+                // Activity 3
+                q11: null, q12: null, q13: null, q14: null, q15: null,
+                // Activity 4
+                q16: null, q17: null, q18: null, q19: null, q20: null,
+                // Activity 5
+                q21: null, q22: null, q23: null, q24: null, q25: null
+            },
+            correctKeys: {
+                q1: 'C', q2: 'A', q3: 'B', q4: 'A', q5: 'C',
+                q6: 'weather', q7: 'videos', q8: ['5th', 'fifth'], q9: ['4', 'four'], q10: 'august',
+                q11: 'A', q12: 'B', q13: 'C', q14: 'C', q15: 'B',
+                q16: 'C', q17: 'A', q18: 'B', q19: 'C', q20: 'C',
+                q21: 'B', q22: 'H', q23: 'G', q24: 'C', q25: 'F'
+            }
+        };
+
+        // Initialize view state
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection(0);
+        });
+
+        // Set Date limit or default to today
+        const dateInput = document.getElementById('sessionDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+        }
+
+        // Custom Notification Controller
+        function triggerAlert(title, message, iconClass = 'fa-solid fa-triangle-exclamation') {
+            document.getElementById('alertTitle').innerText = title;
+            document.getElementById('alertMsg').innerText = message;
+            document.getElementById('alertIcon').className = iconClass;
+            document.getElementById('customAlert').classList.remove('hidden');
+        }
+
+        // Close Alert
+        function closeAlert() {
+            document.getElementById('customAlert').classList.add('hidden');
+        }
+
+        // Section Rendering Engine
+        function showSection(sectionIdx) {
+            // Hide all sections
+            for (let i = 0; i <= 6; i++) {
+                const el = document.getElementById(`section${i}`);
+                if (el) el.classList.add('hidden');
+            }
+            // Show requested section
+            const targetEl = document.getElementById(`section${sectionIdx}`);
+            if (targetEl) targetEl.classList.remove('hidden');
+
+            // Scroll to the absolute top of the viewport
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Handle Progress Bar Visibility
+            const progressContainer = document.getElementById('progressContainer');
+            if (sectionIdx > 0 && sectionIdx < 6) {
+                progressContainer.classList.remove('hidden');
+                const percent = Math.round(((sectionIdx - 1) / 4) * 100);
+                document.getElementById('progressBar').style.width = `${percent}%`;
+                document.getElementById('progressText').innerText = `${percent}%`;
+            } else {
+                progressContainer.classList.add('hidden');
+            }
+        }
+
+        function nextSection() {
+            if (state.currentSection < 5) {
+                state.currentSection++;
+                showSection(state.currentSection);
+            }
+        }
+
+        function prevSection() {
+            if (state.currentSection > 0) {
+                // If entering setup section, allow it
+                state.currentSection--;
+                showSection(state.currentSection);
+            }
+        }
+
+        // Start button controller
+        function startTraining() {
+            const name = document.getElementById('studentName').value.trim();
+            const date = document.getElementById('sessionDate').value;
+
+            if (!name) {
+                triggerAlert('System Lockout', 'Verification sequence failed. Please input your Student Full Name to begin the test dashboard.', 'fa-solid fa-id-card');
+                return;
+            }
+            if (!date) {
+                triggerAlert('Calendar Empty', 'Please select a training session date from the dropdown calendar.', 'fa-solid fa-calendar-days');
+                return;
+            }
+
+            state.studentName = name;
+            state.sessionDate = date;
+            state.currentSection = 1;
+            showSection(1);
+        }
+
+        // Interactive Selection Actions - Part 1
+        function selectPart1Answer(questionNum, optionChar) {
+            if (state.reviewMode) return; // Freeze actions in review mode
+
+            // Clear selected options for this question group
+            const btns = document.querySelectorAll(`[id^="q${questionNum}-"]`);
+            btns.forEach(btn => btn.classList.remove('selected-option'));
+
+            // Highlight chosen button
+            const activeBtn = document.getElementById(`q${questionNum}-${optionChar}`);
+            if (activeBtn) {
+                activeBtn.classList.add('selected-option');
+            }
+
+            // Save choice state
+            state.answers[`q${questionNum}`] = optionChar;
+        }
+
+        // Interactive Choice Selector - Parts 3 & 4
+        function selectOption(questionNum, optionChar) {
+            if (state.reviewMode) return;
+
+            // Clear previous highlight for this specific question
+            const btns = document.querySelectorAll(`[id^="q${questionNum}-"]`);
+            btns.forEach(btn => btn.classList.remove('selected-option'));
+
+            const targetBtn = document.getElementById(`q${questionNum}-${optionChar}`);
+            if (targetBtn) {
+                targetBtn.classList.add('selected-option');
+            }
+
+            state.answers[`q${questionNum}`] = optionChar;
+        }
+
+        // Grade Evaluation and Diagnostics
+        function submitTest() {
+            // Read Activities 2 values
+            state.answers.q6 = document.getElementById('q6').value.trim();
+            state.answers.q7 = document.getElementById('q7').value.trim();
+            state.answers.q8 = document.getElementById('q8').value.trim();
+            state.answers.q9 = document.getElementById('q9').value.trim();
+            state.answers.q10 = document.getElementById('q10').value.trim();
+
+            // Read Dropdown Matching (Activity 5) values
+            state.answers.q21 = document.getElementById('q21').value;
+            state.answers.q22 = document.getElementById('q22').value;
+            state.answers.q23 = document.getElementById('q23').value;
+            state.answers.q24 = document.getElementById('q24').value;
+            state.answers.q25 = document.getElementById('q25').value;
+
+            // Calculate Scoring Breakdown
+            let totalCorrect = 0;
+            const subscores = { act1: 0, act2: 0, act3: 0, act4: 0, act5: 0 };
+
+            // Act 1 Check (1-5)
+            for (let i = 1; i <= 5; i++) {
+                if (state.answers[`q${i}`] === state.correctKeys[`q${i}`]) {
+                    subscores.act1++;
+                    totalCorrect++;
+                }
+            }
+
+            // Act 2 Check (6-10) - Supports string variations
+            const checkGapFill = (userVal, correctPattern) => {
+                if (!userVal) return false;
+                const uv = userVal.toLowerCase().replace(/\s+/g, '');
+                if (Array.isArray(correctPattern)) {
+                    return correctPattern.some(pattern => uv === pattern.toLowerCase().replace(/\s+/g, ''));
+                }
+                return uv === correctPattern.toLowerCase().replace(/\s+/g, '');
+            };
+
+            if (checkGapFill(state.answers.q6, state.correctKeys.q6)) { subscores.act2++; totalCorrect++; }
+            if (checkGapFill(state.answers.q7, state.correctKeys.q7)) { subscores.act2++; totalCorrect++; }
+            if (checkGapFill(state.answers.q8, state.correctKeys.q8)) { subscores.act2++; totalCorrect++; }
+            if (checkGapFill(state.answers.q9, state.correctKeys.q9)) { subscores.act2++; totalCorrect++; }
+            if (checkGapFill(state.answers.q10, state.correctKeys.q10)) { subscores.act2++; totalCorrect++; }
+
+            // Act 3 Check (11-15)
+            for (let i = 11; i <= 15; i++) {
+                if (state.answers[`q${i}`] === state.correctKeys[`q${i}`]) {
+                    subscores.act3++;
+                    totalCorrect++;
+                }
+            }
+
+            // Act 4 Check (16-20)
+            for (let i = 16; i <= 20; i++) {
+                if (state.answers[`q${i}`] === state.correctKeys[`q${i}`]) {
+                    subscores.act4++;
+                    totalCorrect++;
+                }
+            }
+
+            // Act 5 Check (21-25)
+            for (let i = 21; i <= 25; i++) {
+                if (state.answers[`q${i}`] === state.correctKeys[`q${i}`]) {
+                    subscores.act5++;
+                    totalCorrect++;
+                }
+            }
+
+            // Update UI elements on Results view
+            document.getElementById('resName').innerText = state.studentName;
+            document.getElementById('resDate').innerText = state.sessionDate;
+
+            // Compute overall score metrics
+            const percentage = Math.round((totalCorrect / 25) * 100);
+            document.getElementById('scoreText').innerText = `${percentage}%`;
+            document.getElementById('fractionScore').innerText = `${totalCorrect} / 25 POINTS`;
+
+            // SVG Circular gauge dashoffset configuration
+            // Circumference of our circle is ~ 376.99 (radius = 60)
+            const strokeDashOffset = 376.99 - (376.99 * percentage) / 100;
+            document.getElementById('gaugeCircle').style.strokeDashoffset = strokeDashOffset;
+
+            // Generate Grades and badge colors
+            let feedbackText = '';
+            let gradeColorClass = '';
+            let badgeText = '';
+
+            if (percentage >= 85) {
+                badgeText = "EXCELLENT / PASS WITH DISTINCTION";
+                gradeColorClass = "bg-emerald-500/20 border border-emerald-400 text-emerald-400";
+                feedbackText = `Outstanding performance, ${state.studentName}! Your auditory cortex is locked into standard Cambridge KET test frameworks. You demonstrate supreme competence in extracting vital structural points, managing distractors, and writing critical gap-fills with complete command of correct vocabulary. Keep practicing these precise pathways!`;
+            } else if (percentage >= 70) {
+                badgeText = "PASS / STRONG MERIT";
+                gradeColorClass = "bg-cyan-500/20 border border-cyan-400 text-cyan-400";
+                feedbackText = `Great effort, ${state.studentName}! You have successfully cleared the passing threshold. You successfully decode everyday auditory conversations, but a few subtle details and spelling traps might have tripped your progress. Read through our targeted cybernetic recommendations to secure a higher percentage on the next run.`;
+            } else {
+                badgeText = "DEVELOPING PROTOCOLS / RETRY RECOMMENDED";
+                gradeColorClass = "bg-rose-500/20 border border-rose-400 text-rose-400";
+                feedbackText = `Keep trying, ${state.studentName}! While some parts of the test shows good response potential, certain gaps remain. ESL listening under KET conditions is highly dynamic, requiring speed and attention to trick vocabulary structures. Follow our personalized learning map to boost your active listening skills and retry.`;
+            }
+
+            const badgeEl = document.getElementById('gradeBadge');
+            badgeEl.className = `mt-4 px-4 py-1.5 rounded-full text-xs font-bold cyber-font tracking-wider ${gradeColorClass}`;
+            badgeEl.innerText = badgeText;
+            document.getElementById('instructorFeedback').innerText = feedbackText;
+
+            // Update Breakdown Graphs
+            updateBarMetric('act1Bar', 'act1Score', subscores.act1);
+            updateBarMetric('act2Bar', 'act2Score', subscores.act2);
+            updateBarMetric('act3Bar', 'act3Score', subscores.act3);
+            updateBarMetric('act4Bar', 'act4Score', subscores.act4);
+            updateBarMetric('act5Bar', 'act5Score', subscores.act5);
+
+            // Output 8 Specific Dynamic Recommendations
+            generateEightRecommendations(subscores);
+
+            // Display Results section
+            state.currentSection = 6;
+            showSection(6);
+        }
+
+        // Helper to handle smooth subscores transition
+        function updateBarMetric(barId, labelId, value) {
+            const bar = document.getElementById(barId);
+            const label = document.getElementById(labelId);
+            const percent = (value / 5) * 100;
+            bar.style.width = `${percent}%`;
+            label.innerText = `${value} / 5 PTS (${percent}%)`;
+        }
+
+        // Generate precisely 8 custom, colorful cyberpunk diagnostic cards
+        function generateEightRecommendations(subscores) {
+            const container = document.getElementById('recommendationsGrid');
+            container.innerHTML = ''; // clear
+
+            // Recommendation matrix definitions
+            const baseRecommendations = [
+                {
+                    title: "Active Word Visualization (A1/A2 Focus)",
+                    desc: "Before listening, scan key elements of the picture choices. Predict target words and synonyms you expect the speakers to output.",
+                    icon: "fa-solid fa-eye-slash",
+                    color: "border-cyan-500/30 text-cyan-400 hover:border-cyan-400"
+                },
+                {
+                    title: "Audio Trap Detection Strategy (A1/A3 Focus)",
+                    desc: "KET options often list all visual elements to trick your ears. Wait for full confirmation of target items before clicking a picture choice.",
+                    icon: "fa-solid fa-radiation",
+                    color: "border-blue-500/30 text-blue-400 hover:border-blue-400"
+                },
+                {
+                    title: "Phonetic Spelling Precision (A2 Focus)",
+                    desc: "In gap-fills, spelling errors cause complete loss of marks. Always crosscheck common silent vowels and letters like double Consonants.",
+                    icon: "fa-solid fa-keyboard",
+                    color: "border-yellow-500/30 text-yellow-400 hover:border-yellow-400"
+                },
+                {
+                    title: "Numeric Syntax Parsing (A2 Focus)",
+                    desc: "Practice spelling out ordinal indicators (such as '5th' or 'fifth') immediately when you detect floor descriptions in structural guides.",
+                    icon: "fa-solid fa-arrow-up-1-9",
+                    color: "border-orange-500/30 text-orange-400 hover:border-orange-400"
+                },
+                {
+                    title: "Contextual Trend Forecasting (A3 Focus)",
+                    desc: "During long dialogues, monitor transitions like 'Actually', 'But', and 'Although'. These typically precede the correct choice over earlier mentions.",
+                    icon: "fa-solid fa-compass",
+                    color: "border-pink-500/30 text-pink-400 hover:border-pink-400"
+                },
+                {
+                    title: "Short Dialogue Micro-Focusing (A4 Focus)",
+                    desc: "Isolate speaker tone, energy, and key reactions. High tone spikes often highlight core trouble points or underlying physical conditions.",
+                    icon: "fa-solid fa-circle-nodes",
+                    color: "border-purple-500/30 text-purple-400 hover:border-purple-400"
+                },
+                {
+                    title: "Matrix Correlation Optimization (A5 Focus)",
+                    desc: "Keep option letters highlighted. If an option is selected, eliminate it so you do not suffer confusion during the final dialogue cycles.",
+                    icon: "fa-solid fa-shuffle",
+                    color: "border-emerald-500/30 text-emerald-400 hover:border-emerald-400"
+                },
+                {
+                    title: "Diagnostic Mock Performance Runs",
+                    desc: "Repeat custom KET simulations with high quality audio setups and use noise-cancelling headphones to train focus amidst real-world noise.",
+                    icon: "fa-solid fa-headphones-simple",
+                    color: "border-teal-500/30 text-teal-400 hover:border-teal-400"
+                }
+            ];
+
+            // Tailor text blocks slightly based on low subscore sectors
+            if (subscores.act2 < 3) {
+                baseRecommendations[2].desc = "CRITICAL NEED: Your spelling index is low. Focus on writing exercises. Write words like weather, videos, and calendar months daily.";
+            }
+            if (subscores.act5 < 3) {
+                baseRecommendations[6].desc = "CRITICAL NEED: Schedule matching tests your tracking matrix. Train to connect days of the week directly with targeted actions instantly.";
+            }
+
+            // Construct Cards
+            baseRecommendations.forEach((rec, idx) => {
+                const card = document.createElement('div');
+                card.className = `p-4 bg-slate-950 rounded-xl border-2 ${rec.color} transition-all duration-300 hover:scale-[1.02] flex items-start gap-3.5`;
+                card.innerHTML = `
+                    <div class="p-2.5 bg-slate-900 rounded-lg shrink-0">
+                        <i class="${rec.icon} text-lg"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-sm font-bold cyber-font text-white mb-1"><span class="text-xs text-slate-500 mr-1">#0${idx+1}</span> ${rec.title}</h5>
+                        <p class="text-xs text-slate-400 leading-relaxed">${rec.desc}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Active Review Mode Engine (Let student explore sections to see mistakes)
+        function enterReviewMode() {
+            state.reviewMode = true;
+            triggerAlert('Review Matrix Enabled', 'Verification layers enabled. Review all active sections to compare your entries to target answers. Correct items are glowing in Emerald, wrong choices are flashing Red.', 'fa-solid fa-eye');
+
+            // Inject Visual Feedback Highlights across the sections
+            applyVisualHighlights();
+
+            // Redirect back to Section 1
+            state.currentSection = 1;
+            showSection(1);
+        }
+
+        function applyVisualHighlights() {
+            // Highlight Activity 1 (1 to 5)
+            for (let i = 1; i <= 5; i++) {
+                const chosen = state.answers[`q${i}`];
+                const correct = state.correctKeys[`q${i}`];
+
+                // Clear styling
+                const btns = document.querySelectorAll(`[id^="q${i}-"]`);
+                btns.forEach(btn => btn.className = "part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl text-lg font-black cyber-font text-cyan-400 transition-all duration-300 pointer-events-none");
+
+                if (chosen === correct) {
+                    const btn = document.getElementById(`q${i}-${chosen}`);
+                    if (btn) btn.classList.add('correct-answer');
+                } else {
+                    if (chosen) {
+                        const badBtn = document.getElementById(`q${i}-${chosen}`);
+                        if (badBtn) badBtn.classList.add('incorrect-answer');
+                    }
+                    const goodBtn = document.getElementById(`q${i}-${correct}`);
+                    if (goodBtn) goodBtn.classList.add('correct-answer');
+                }
+            }
+
+            // Highlight Activity 2
+            const checkAndStyleInput = (id, key) => {
+                const input = document.getElementById(id);
+                if (input) {
+                    input.disabled = true;
+                    const uv = input.value.trim().toLowerCase().replace(/\s+/g, '');
+                    let isCorrect = false;
+                    if (Array.isArray(key)) {
+                        isCorrect = key.some(pattern => uv === pattern.toLowerCase().replace(/\s+/g, ''));
+                    } else {
+                        isCorrect = uv === key.toLowerCase().replace(/\s+/g, '');
+                    }
+
+                    if (isCorrect) {
+                        input.parentNode.className = "cyber-border rounded-lg bg-slate-950 px-2 py-1 max-w-xs border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.3)]";
+                    } else {
+                        input.parentNode.className = "cyber-border rounded-lg bg-slate-950 px-2 py-1 max-w-xs border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.3)]";
+                        // Show tooltip answer
+                        input.placeholder = `Correct: ${Array.isArray(key) ? key.join('/') : key}`;
+                    }
+                }
+            };
+            checkAndStyleInput('q6', state.correctKeys.q6);
+            checkAndStyleInput('q7', state.correctKeys.q7);
+            checkAndStyleInput('q8', state.correctKeys.q8);
+            checkAndStyleInput('q9', state.correctKeys.q9);
+            checkAndStyleInput('q10', state.correctKeys.q10);
+
+            // Highlight Activities 3 & 4 (Questions 11 to 20)
+            for (let i = 11; i <= 20; i++) {
+                const chosen = state.answers[`q${i}`];
+                const correct = state.correctKeys[`q${i}`];
+
+                const btns = document.querySelectorAll(`[id^="q${i}-"]`);
+                btns.forEach(btn => btn.className = "option-btn text-left p-4 bg-slate-900 rounded-xl border border-slate-800 transition-all duration-200 pointer-events-none");
+
+                if (chosen === correct) {
+                    const btn = document.getElementById(`q${i}-${chosen}`);
+                    if (btn) btn.className = "option-btn text-left p-4 bg-emerald-950/40 border-2 border-emerald-500 rounded-xl transition-all duration-200 pointer-events-none";
+                } else {
+                    if (chosen) {
+                        const badBtn = document.getElementById(`q${i}-${chosen}`);
+                        if (badBtn) badBtn.className = "option-btn text-left p-4 bg-rose-950/40 border-2 border-red-500 rounded-xl transition-all duration-200 pointer-events-none";
+                    }
+                    const goodBtn = document.getElementById(`q${i}-${correct}`);
+                    if (goodBtn) goodBtn.className = "option-btn text-left p-4 bg-emerald-950/40 border-2 border-emerald-500 rounded-xl transition-all duration-200 pointer-events-none";
+                }
+            }
+
+            // Highlight Activity 5 (21 to 25)
+            for (let i = 21; i <= 25; i++) {
+                const select = document.getElementById(`q${i}`);
+                if (select) {
+                    select.disabled = true;
+                    const chosen = state.answers[`q${i}`];
+                    const correct = state.correctKeys[`q${i}`];
+
+                    if (chosen === correct) {
+                        select.parentNode.className = "cyber-border rounded-lg bg-slate-950 px-2 py-1.5 w-48 border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.3)]";
+                    } else {
+                        select.parentNode.className = "cyber-border rounded-lg bg-slate-950 px-2 py-1.5 w-48 border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.3)]";
+                    }
+                }
+            }
+        }
+
+        // Full System Reset Controller
+        function resetTraining() {
+            state.reviewMode = false;
+            
+            // Re-enable input interactions
+            for (let i = 1; i <= 5; i++) {
+                const btns = document.querySelectorAll(`[id^="q${i}-"]`);
+                btns.forEach(btn => btn.className = "part1-btn py-4 bg-slate-900 border border-slate-800 rounded-xl hover:border-cyan-500 text-lg font-black cyber-font text-cyan-400 hover:bg-slate-950/50 transition-all duration-300");
+                state.answers[`q${i}`] = null;
+            }
+
+            for (let i = 6; i <= 10; i++) {
+                const input = document.getElementById(`q${i}`);
+                if (input) {
+                    input.disabled = false;
+                    input.value = '';
+                    input.placeholder = i === 6 ? "EXHIBITION TITLE" : i === 7 ? "INTERESTING..." : i === 8 ? "WHICH FLOOR" : i === 9 ? "NUMBER" : "MONTH";
+                    input.parentNode.className = "cyber-border rounded-lg bg-slate-950 px-2 py-1 max-w-xs border-cyan-400";
+                }
+            }
+
+            for (let i = 11; i <= 20; i++) {
+                const btns = document.querySelectorAll(`[id^="q${i}-"]`);
+                btns.forEach(btn => btn.className = "option-btn text-left p-4 bg-slate-900 hover:bg-slate-800 rounded-xl border border-slate-800 hover:border-cyan-500 transition-all duration-200");
+                state.answers[`q${i}`] = null;
+            }
+
+            for (let i = 21; i <= 25; i++) {
+                const select = document.getElementById(`q${i}`);
+                if (select) {
+                    select.disabled = false;
+                    select.value = '';
+                    select.parentNode.className = "cyber-border rounded-lg bg-slate-950 px-2 py-1.5 w-48 border-cyan-400";
+                    state.answers[`q${i}`] = null;
+                }
+            }
+
+            // Restart from Welcome
+            state.currentSection = 0;
+            showSection(0);
+        }
+    </script>
+</body>
+</html>
